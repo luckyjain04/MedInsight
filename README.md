@@ -46,16 +46,20 @@ The pipeline flows through the following stages:
 └── requirements.txt    # Python dependencies
 ```
 
-🚀 Installation & Setup
-Prerequisites
-Python 3.10+
 
-Node.js (v18+)
+## 🚀 Installation & Setup
 
-Ollama installed and running locally.
+### Prerequisites
 
-1. Backend Setup (FastAPI + NLP Pipeline)
-bash
+- Python 3.10+
+- Node.js (v18+)
+- Ollama installed and running locally
+
+### 1. Backend Setup (FastAPI + NLP Pipeline)
+
+Clone the repository, create a virtual environment, install the dependencies, and start the backend:
+
+```bash
 # Clone the repository
 git clone https://github.com/shrutirajak31-prog/MedInsight-Capstone.git
 cd MedInsight-Capstone
@@ -69,19 +73,24 @@ pip install -r requirements.txt
 
 # Start the FastAPI server
 python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload
+```
+
 The API will be available at http://127.0.0.1:8000.
 
-2. Local LLM Setup (Ollama)
+### 2. Local LLM Setup (Ollama)
+
 Open a new terminal and download the Phi-3 model for the conversational question-answering feature:
 
-bash
+```bash
 # Download the Phi-3 model
 ollama pull phi3
+```
 
-3. Frontend Setup (React)
+### 3. Frontend Setup (React)
+
 Open another terminal and run:
 
-bash
+```bash
 # Navigate to the frontend folder
 cd medinsight
 
@@ -90,29 +99,43 @@ npm ci
 
 # Start the development server
 npm run dev
+```
+
 The UI will be available at http://localhost:3000.
 
-💻 Generating the Dataset (Optional)
-The large datasets and experimental model checkpoints are excluded from Git to keep the repository lightweight. The CRF model required for application runtime and the MedlinePlus dataset are included. You can optionally regenerate the 100 synthetic reports and their degraded scans by running:
+## 💻 Generating the Dataset (Optional)
 
-bash
+The large datasets and experimental model checkpoints are excluded from Git to keep the repository lightweight. The CRF model required for application runtime and the MedlinePlus dataset are included.
+
+You can optionally regenerate the 100 synthetic reports and their degraded scans by running:
+
+```bash
 python scripts/generate_synthetic_report.py
 python scripts/make_scanned_versions.py
 python scripts/build_dataset.py
+```
+
 **Note:** On the first run, the Sentence-Transformers model and EasyOCR model weights may be downloaded automatically. If the FAISS index is not present, MedInsight generates it using the included MedlinePlus dataset (`backend/data/medlineplus.json`). Internet access may be required for initial model downloads.
 
-📊 Experimental Results
+
+
+### 📊 Experimental Results
+
 The NLP pipeline was evaluated on a held-out test set across three input conditions:
 
-Method	           Clean PDF F1	        Clean OCR F1	    Degraded OCR F1
-Regex Baseline	     1.000	               0.975	             0.853
-CRF (Proposed)	     1.000	               1.000	             0.919
-DistilBERT	         0.876	               0.886	             0.714
-Relation Extraction: Achieved an exact-match Tuple F1 of 0.889 on degraded OCR.
+| Method         | Clean PDF F1 | Clean OCR F1 | Degraded OCR F1 |
+|--------------- |--------------|--------------|-----------------|
+| Regex Baseline | 1.000        | 0.975        | 0.853           |
+| CRF (Proposed) | 1.000        | 1.000        | 0.919           |
+| DistilBERT     | 0.876        | 0.886        | 0.714           |
 
-Ablation Study: Removing contextual features (neighboring tokens) from the CRF dropped the F1-score from 0.919 to 0.866, proving that structural context is the primary driver of OCR robustness.
+
+**Relation Extraction:** Achieved an exact-match Tuple F1 of 0.889 on degraded OCR.
+
+**Ablation Study:** Removing contextual features (neighboring tokens) from the CRF dropped the F1-score from 0.919 to 0.866, showing the importance of structural context for OCR robustness.
 
 🔍 Explainable AI (XAI)
+
 We explicitly avoid the "black box" nature of LLMs. MedInsight exposes four layers of evidence for every generated explanation:
 
 Extraction Evidence: Bounding box coordinates and OCR confidence scores.
@@ -124,8 +147,9 @@ Source Evidence: The exact MedlinePlus paragraph and source URL used for RAG.
 Limitations: A disclaimer of what the test cannot establish (e.g., a high CRP does not locate inflammation).
 
 👥 Authors
-Lucky Jain - B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
-Shruti Rajak - B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
+- **Shruti Rajak** – B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
+- **Lucky Jain** – B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
+
 
 📜 License
 This project is for academic and research purposes. If you use this work, please cite the corresponding research paper (currently under review):
