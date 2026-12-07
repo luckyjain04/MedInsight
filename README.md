@@ -151,7 +151,8 @@ Limitations: A disclaimer of what the test cannot establish (e.g., a high CRP do
 - **Lucky Jain** – B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
 
 
-📜 License
+### 📜 License
+
 This project is for academic and research purposes. If you use this work, please cite the corresponding research paper (currently under review):
 
 > L. Jain and S. Rajak, "MedInsight: An Explainable, Evidence-Grounded AI Pipeline for Patient-Centric Medical Report Understanding," *submitted to ICTCS 2026*
