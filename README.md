@@ -134,7 +134,7 @@ The NLP pipeline was evaluated on a held-out test set across three input conditi
 
 **Ablation Study:** Removing contextual features (neighboring tokens) from the CRF dropped the F1-score from 0.919 to 0.866, showing the importance of structural context for OCR robustness.
 
-🔍 Explainable AI (XAI)
+### 🔍 Explainable AI (XAI)
 
 We explicitly avoid the "black box" nature of LLMs. MedInsight exposes four layers of evidence for every generated explanation:
 
@@ -146,7 +146,7 @@ Source Evidence: The exact MedlinePlus paragraph and source URL used for RAG.
 
 Limitations: A disclaimer of what the test cannot establish (e.g., a high CRP does not locate inflammation).
 
-👥 Authors
+### 👥 Authors
 - **Shruti Rajak** – B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
 - **Lucky Jain** – B.Tech Artificial Intelligence and Data Science, NMIMS Navi Mumbai
 
