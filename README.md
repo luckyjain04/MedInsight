@@ -3,7 +3,7 @@
 ## 📌 Overview
 Medical laboratory reports contain dense terminology and tabular data that are often difficult for patients to interpret. While Large Language Models (LLMs) can simplify this text, they frequently hallucinate numerical values, misstate reference ranges, and generate unsupported diagnostic claims. 
 
-**MedInsight** is a modular, full-stack AI pipeline that solves this by separating the extraction and mathematical assessment phases from natural language generation. It extracts data from noisy OCR scans using a custom Conditional Random Field (CRF) model, evaluates numerical values using deterministic Python logic, grounds explanations using a MedlinePlus RAG database, and generates patient-friendly explanations using a local LLM with strict safety guardrails.
+**MedInsight** is a modular, full-stack AI pipeline that solves this by separating the extraction and mathematical assessment phases from natural language generation. It extracts data from noisy OCR scans using a custom Conditional Random Field (CRF) model, evaluates numerical values using deterministic Python logic, grounds explanations using a MedlinePlus RAG database, and supports patient-friendly report explanations through deterministic logic alongside conversational question-answering using a locally hosted LLM with strict safety guardrails.
 
 ## ✨ Key Features
 * **Robust NLP Extraction:** A CRF model trained to extract Tests, Values, Units, and Reference Ranges, achieving a **0.919 F1-score** on degraded OCR scans.
@@ -23,7 +23,7 @@ The pipeline flows through the following stages:
 3. **Relation Extraction:** Spatial heuristics group entities into `(Test, Value, Unit, Range)` tuples.
 4. **Deterministic Assessment:** Python logic calculates the abnormality status (High, Low, Normal).
 5. **Evidence Retrieval (RAG):** FAISS retrieves relevant context from MedlinePlus based on the extracted test name.
-6. **Language Generation:** A local Phi-3 LLM generates a patient explanation based *only* on the facts and retrieved context.
+6. **Language Generation:** Deterministic Python logic generates evidence-grounded report explanations, while the local Phi-3 LLM supports conversational question-answering using report findings and retrieved context.
 7. **Provenance Layer:** Evidence (bounding boxes, math proofs, sources) is attached to the final output.
 
 ## 🛠️ Technology Stack
@@ -42,8 +42,9 @@ The pipeline flows through the following stages:
 ├── src/                # Core NLP engine (OCR, CRF model, Relation extraction)
 ├── scripts/            # Data generation, evaluation, and ablation scripts
 ├── data/               # Dataset generation scripts (Data files ignored in Git)
-├── checkpoints/        # Trained CRF models (Ignored in Git)
+├── checkpoints/        # Trained CRF model required for application runtime
 └── requirements.txt    # Python dependencies
+```
 
 🚀 Installation & Setup
 Prerequisites
@@ -61,41 +62,45 @@ cd MedInsight-Capstone
 
 # Create and activate virtual environment
 python -m venv venv
-venv\Scripts\activate  # On Windows
+.\venv\Scripts\Activate.ps1  # On Windows
 
 # Install dependencies
 pip install -r requirements.txt
 
 # Start the FastAPI server
-uvicorn backend.app:app --reload
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload
 The API will be available at http://127.0.0.1:8000.
 
 2. Local LLM Setup (Ollama)
-Open a new terminal and pull the Phi-3 model to ensure the RAG pipeline can generate explanations:
+Open a new terminal and download the Phi-3 model for the conversational question-answering feature:
 
 bash
-ollama run phi3
+# Download the Phi-3 model
+ollama pull phi3
+
 3. Frontend Setup (React)
 Open another terminal and run:
 
 bash
 # Navigate to the frontend folder
-cd frontend
+cd medinsight
 
 # Install dependencies
-npm install
+npm ci
 
 # Start the development server
 npm run dev
 The UI will be available at http://localhost:3000.
 
 💻 Generating the Dataset (Optional)
-Because the large dataset and trained model weights (.pkl) are ignored by Git to keep the repository lightweight, you can regenerate the 100 synthetic reports and their degraded scans by running:
+The large datasets and experimental model checkpoints are excluded from Git to keep the repository lightweight. The CRF model required for application runtime and the MedlinePlus dataset are included. You can optionally regenerate the 100 synthetic reports and their degraded scans by running:
 
 bash
 python scripts/generate_synthetic_report.py
 python scripts/make_scanned_versions.py
 python scripts/build_dataset.py
+**Note:** On the first run, the Sentence-Transformers model and EasyOCR model weights may be downloaded automatically. If the FAISS index is not present, MedInsight generates it using the included MedlinePlus dataset (`backend/data/medlineplus.json`). Internet access may be required for initial model downloads.
+
 📊 Experimental Results
 The NLP pipeline was evaluated on a held-out test set across three input conditions:
 

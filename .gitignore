@@ -33,7 +33,7 @@ medinsight/dist/
 checkpoints/
 
 # Data & Results (Keep code, ignore heavy files)
-data/
+/data/
 Paper_Results/
 results/
 
@@ -48,3 +48,11 @@ medical_records.db
 .idea/
 .DS_Store
 Thumbs.db
+
+# Include the CRF model required for application runtime
+!checkpoints/
+checkpoints/*
+!checkpoints/crf_full.pkl
+
+
+/backend/data/medlineplus.index
